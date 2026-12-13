@@ -1,0 +1,73 @@
+# FairMeasure
+
+**An evidence gate for AI agents that write benchmark claims.**
+
+Agents are good at drafting persuasive summaries. A benchmark headline needs a stricter contract. FairMeasure accepts raw repeat samples, fit flags, output checks, and a noise margin, then returns a deterministic verdict and safe wording. A failed correctness check blocks a gain even when the measured rate looks faster. A fit-only point is reported as capacity, never speedup.
+
+## Try it
+
+Live browser lab: [jefftrojan.github.io/fairmeasure/docs/](https://jefftrojan.github.io/fairmeasure/docs/)
+
+```sh
+node src/cli.mjs docs/sample-pass.json "The candidate is 20% faster."
+node src/cli.mjs docs/sample-rejected.json "The candidate is 27% faster across the sweep."
+npm test
+```
+
+No dependencies, accounts, API keys, or model calls. Requires Node 20+.
+
+## Agent integration
+
+```sh
+node src/mcp.mjs
+```
+
+The stdio MCP server exposes two tools:
+
+- `assess_benchmark`: classify each point and the full sweep.
+- `audit_claim`: compare an agent's proposed words with the evidence. Multi-point claims require point-by-point scoping.
+
+Both tools accept an experiment object. `audit_claim` also accepts a `claim` string. The CLI and web lab use the exact same `src/core.mjs` logic.
+
+## Evidence format
+
+```json
+{
+  "title": "Run name",
+  "metric": { "name": "throughput", "unit": "items/s", "direction": "higher" },
+  "noise_percent": 3,
+  "expected_points": ["batch 32"],
+  "points": [{
+    "name": "batch 32",
+    "baseline_fits": true,
+    "candidate_fits": true,
+    "baseline_samples": [990, 1000, 1010],
+    "candidate_samples": [1180, 1200, 1220],
+    "checks": [{ "name": "ordered_output", "pass": true }]
+  }]
+}
+```
+
+`direction` may be `higher` or `lower`. At least two finite, positive samples per fitting side are required. Repeat counts must match. Median ratios are compared with a declared percentage noise threshold. The input names expected points explicitly, so an absent point is visible. Non-fitting sides may omit samples. A SHA-256 receipt fingerprints the exact input and computed report. This is a comparison digest, **not** a cryptographic signature or proof that hardware ran.
+
+## Architecture
+
+```text
+Benchmark runner / agent
+       │ raw JSON + proposed claim
+       ▼
+FairMeasure core (pure JS) ── median, noise, correctness, fit, scope
+       ├── stdio MCP tools → agent gets verdict and safe wording
+       ├── CLI → JSON report
+       └── browser lab → interactive evidence review
+```
+
+## Why this belongs in an agent stack
+
+An agent can call the MCP tool immediately before publishing a report, PR description, or release note. The output is structured enough to gate an automated workflow and readable enough for a human review. The deterministic core leaves the model in charge of writing while withholding unsupported performance language.
+
+## Scope and limitations
+
+The two included fixtures are **synthetic UI test data**, not hardware results. FairMeasure trusts the supplied check flags and noise margin; it does not run a benchmark, independently validate output digests, estimate confidence intervals, or certify a submission. The claim parser catches common speedup wording but is intentionally conservative for multi-point claims; a human should review final publication.
+
+Built during the Agent Stack 48 hackathon for the **Tools & Toolkits for AI Agents** track. It uses standard JavaScript and Web Crypto; no third-party or team code was copied.

@@ -1,0 +1,19 @@
+{
+  "title": "Synthetic image classification preparation run",
+  "metric": {"name": "items per second", "unit": "items/s", "direction": "higher"},
+  "noise_percent": 3,
+  "expected_points": ["batch 32"],
+  "points": [
+    {
+      "name": "batch 32",
+      "baseline_fits": true,
+      "candidate_fits": true,
+      "baseline_samples": [990, 1000, 1010, 995, 1005],
+      "candidate_samples": [1180, 1195, 1200, 1205, 1220],
+      "checks": [
+        {"name": "ordered_output", "pass": true},
+        {"name": "content_digest", "pass": true}
+      ]
+    }
+  ]
+}

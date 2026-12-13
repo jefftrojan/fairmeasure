@@ -1,0 +1,21 @@
+# Submission draft
+
+**Title:** FairMeasure — evidence before acceleration
+
+**Track:** Tools & Toolkits for AI Agents
+
+**Short description:** A zero-dependency MCP tool that stops AI agents from making unsupported benchmark claims. It checks repeat samples, correctness, noise, missing sweep points, and capacity-only cases, then returns a verdict, safe wording, and a SHA-256 evidence receipt.
+
+**Problem:** Agent-written performance reports can sound convincing while concealing failed output checks, noise-level changes, missing data, or hardware fit differences. These errors matter when agents draft PRs, release notes, and benchmark posts.
+
+**Solution:** FairMeasure is a deterministic claim gate. The agent sends its evidence and proposed claim to `audit_claim` before publishing. The companion `assess_benchmark` tool returns point-level and sweep-level judgments. A browser lab lets judges try a valid and invalid synthetic fixture and edit the raw JSON themselves.
+
+**Technologies:** JavaScript ES modules, Node.js, Model Context Protocol over stdio, Web Crypto SHA-256, static HTML/CSS.
+
+**Architecture:** A shared pure-JS core powers an MCP server, CLI, and browser demo. No hosted backend or API key is required.
+
+**Repository:** https://github.com/jefftrojan/fairmeasure
+
+**Demo:** https://jefftrojan.github.io/fairmeasure/docs/
+
+**Suggested 90-second walkthrough:** Open the live lab. Run Verified gain and show its 1.20× accepted point. Change the claim to 40% and show exaggeration flagged. Run Broken sweep; inspect the 4K correctness failure, 8K regression, and 16K capacity-only point. Mention the same core is available as two MCP tools.

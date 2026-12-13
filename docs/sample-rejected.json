@@ -1,0 +1,31 @@
+{
+  "title": "Synthetic context sweep with a tempting invalid gain",
+  "metric": {"name": "tokens per second", "unit": "tokens/s", "direction": "higher"},
+  "noise_percent": 2,
+  "expected_points": ["4K context", "8K context", "16K context"],
+  "points": [
+    {
+      "name": "4K context",
+      "baseline_samples": [7900, 8000, 8100],
+      "candidate_samples": [10100, 10200, 10300],
+      "checks": [
+        {"name": "output_digest", "pass": true},
+        {"name": "loss_mean", "pass": false}
+      ]
+    },
+    {
+      "name": "8K context",
+      "baseline_samples": [7600, 7700, 7800],
+      "candidate_samples": [7200, 7300, 7400],
+      "checks": [{"name": "output_digest", "pass": true}]
+    },
+    {
+      "name": "16K context",
+      "baseline_fits": false,
+      "candidate_fits": true,
+      "baseline_samples": [],
+      "candidate_samples": [6800, 6900, 7000],
+      "checks": []
+    }
+  ]
+}

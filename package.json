@@ -1,0 +1,13 @@
+{
+  "name": "fairmeasure",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An evidence gate for benchmark claims made by AI agents",
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs docs/sample-rejected.json",
+    "mcp": "node src/mcp.mjs"
+  },
+  "engines": {"node": ">=20"}
+}
