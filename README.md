@@ -8,6 +8,10 @@ Agents are good at drafting persuasive summaries. A benchmark headline needs a s
 
 Live browser lab: [jefftrojan.github.io/fairmeasure/docs/](https://jefftrojan.github.io/fairmeasure/docs/)
 
+Start with the six-card **claim stress test**. Break correctness, raise the noise floor, remove baseline fit, hide a sweep point, or inflate the headline. Each button edits the underlying experiment and reruns the same verifier used by MCP and CI.
+
+[30-second video walkthrough](media/FairMeasure-demo.mp4) · [six-slide pitch PDF](media/FairMeasure-pitch.pdf)
+
 ```sh
 node src/cli.mjs docs/sample-pass.json "The candidate is 20% faster."
 node src/cli.mjs docs/sample-rejected.json "The candidate is 27% faster across the sweep."
@@ -23,6 +27,8 @@ MISTRAL_API_KEY=... node src/agent.mjs docs/sample-rejected.json
 ```
 
 The API key stays in the process environment. The browser lab and MCP server do not send data to Mistral.
+
+For an automated release gate, run `node src/ci.mjs evidence.json claim.txt`. It exits nonzero on unsupported claims and emits a GitHub Actions error annotation. The repository includes a dispatchable [claim gate workflow](.github/workflows/claim-gate.yml).
 
 ## Agent integration
 

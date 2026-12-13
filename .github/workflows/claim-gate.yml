@@ -1,0 +1,24 @@
+name: FairMeasure claim gate
+on:
+  workflow_dispatch:
+    inputs:
+      evidence_path:
+        description: Path to benchmark evidence JSON
+        required: true
+        default: docs/sample-pass.json
+      claim_path:
+        description: Path to proposed claim text
+        required: true
+        default: docs/claim-pass.txt
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node src/ci.mjs "$EVIDENCE_PATH" "$CLAIM_PATH"
+        env:
+          EVIDENCE_PATH: ${{ inputs.evidence_path }}
+          CLAIM_PATH: ${{ inputs.claim_path }}

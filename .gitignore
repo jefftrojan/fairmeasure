@@ -1,3 +1,5 @@
 .env
 node_modules/
 .DS_Store
+media/frame-*.svg
+media/frame-*.png

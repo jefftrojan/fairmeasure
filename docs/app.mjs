@@ -90,3 +90,27 @@ $('file').addEventListener('change', async (event) => {
 loadFixture('pass').catch((error) => {
   output.textContent = String(error.message || error);
 });
+
+async function stress(attack) {
+  const data = await (await fetch('./sample-pass.json')).json();
+  let proposed = 'The candidate is 20% faster.';
+  if (attack === 'check') data.points[0].checks[0].pass = false;
+  if (attack === 'noise') data.noise_percent = 25;
+  if (attack === 'capacity') { data.points[0].baseline_fits = false; data.points[0].baseline_samples = []; }
+  if (attack === 'missing') data.expected_points.push('batch 64');
+  if (attack === 'headline') proposed = 'The candidate is 40% faster.';
+  evidence.value = JSON.stringify(data, null, 2);
+  claim.value = proposed;
+  document.querySelectorAll('.attack').forEach((button) => button.classList.toggle('active', button.dataset.attack === attack));
+  $('pass-button').classList.remove('active');
+  $('reject-button').classList.remove('active');
+  await run();
+  const audit = auditClaim(data, proposed);
+  const result = document.querySelector('.arena-result');
+  result.dataset.status = audit.verdict;
+  $('arena-verdict').textContent = audit.verdict.toUpperCase();
+  $('arena-reason').textContent = audit.reason;
+}
+
+document.querySelectorAll('.attack').forEach((button) => button.addEventListener('click', () => stress(button.dataset.attack)));
+stress('clean').catch((error) => { $('arena-reason').textContent = String(error.message || error); });
