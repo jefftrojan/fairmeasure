@@ -14,7 +14,7 @@
 
 **Architecture:** A shared pure-JS core powers an MCP server, CLI, and browser demo. No hosted backend or API key is required.
 
-**Agent loop:** An optional Mistral Small example drafts from the numbers, then the deterministic verifier checks the full evidence. The browser replays an actual recorded run in which a 27.5% claim is stopped by a failed correctness check and rewritten safely.
+**Agent loop:** An optional Mistral Small example drafts from the numbers, then calls the stdio MCP `audit_claim` tool to check the full evidence. The browser replays an actual recorded run in which a 27.5% claim is stopped by a failed correctness check and rewritten safely.
 
 **Real run:** The repository includes a reproducible Node runner that compares map/filter with a fused loop, checks all output elements and a SHA-256 digest, and records seven paired timings with alternating order. Its local result appears in the browser alongside clearly labeled synthetic edge cases.
 

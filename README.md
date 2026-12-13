@@ -22,7 +22,7 @@ npm test
 
 No dependencies, accounts, API keys, or model calls. Requires Node 20+.
 
-An optional live agent example uses Mistral Small to draft a headline, checks it with the same deterministic core, asks for a revision if needed, and falls back to safe wording when the claim still fails:
+An optional live agent example uses Mistral Small to draft a headline, sends it through the actual stdio MCP `audit_claim` tool, asks for a revision if needed, and falls back to safe wording when the claim still fails:
 
 ```sh
 MISTRAL_API_KEY=... node src/agent.mjs docs/sample-rejected.json

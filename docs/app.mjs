@@ -1,4 +1,4 @@
-import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs?v=realrun1';
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs?v=mcploop1';
 
 const $ = (id) => document.getElementById(id);
 const evidence = $('evidence');
@@ -142,7 +142,7 @@ let replayId = 0;
 async function replayAgent() {
   const runId = ++replayId;
   const [trace, fixture] = await Promise.all([
-    fetch('./agent-trace.json').then((response) => response.json()),
+    fetch('./agent-trace.json?v=mcploop1').then((response) => response.json()),
     fetch('./sample-rejected.json').then((response) => response.json())
   ]);
   const audit = auditClaim(fixture, trace.proposed);

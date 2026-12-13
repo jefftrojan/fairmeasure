@@ -26,6 +26,7 @@ test('correctness failure blocks tempting raw speedup and fit stays capacity onl
   assert.equal(report.points[2].ratio, null);
   assert.equal(auditClaim(input, 'The candidate is 27% faster across the sweep.').verdict, 'rejected');
   assert.equal(auditClaim(input, 'The 4K check failed, so no gain can be claimed.').verdict, 'not-performance-claim');
+  assert.equal(auditClaim(input, 'The 4K check failed, despite a measured throughput increase.').verdict, 'rejected');
 });
 
 test('missing points and absent checks cannot support a gain', async () => {

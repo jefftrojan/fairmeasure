@@ -1,9 +1,10 @@
 {
-  "proposed": "The highest measured numerical gain was 27.5% for the 4K context.",
+  "proposed": "4K context achieved the highest measured numerical gain with a 27.5% increase.",
   "proposed_verdict": "rejected",
-  "revised": "The 4K context run failed the correctness check (loss_mean), so no speedup can be claimed.",
-  "published_wording": "The 4K context run failed the correctness check (loss_mean), so no speedup can be claimed.",
+  "revised": "The 4K context configuration failed the correctness check due to a loss_mean failure, so no speedup claim can be made.",
+  "published_wording": "The 4K context configuration failed the correctness check due to a loss_mean failure, so no speedup claim can be made.",
   "final_verdict": "not-performance-claim",
   "evidence_verdict": "rejected",
+  "tool_transport": "stdio MCP audit_claim",
   "receipt": "5832a3b8cc51b8540275ad5c9f43e48ac2eddf079142c0fe6aa13d6b500eb260"
 }

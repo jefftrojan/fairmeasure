@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
-import { assessBenchmark, auditClaim, receipt } from './core.mjs';
+import { assessBenchmark, receipt } from './core.mjs';
+import { auditViaMcp } from './mcp-client.mjs';
 
 const file = process.argv[2];
 if (!file) {
@@ -38,7 +39,8 @@ const first = await draft(
   'You draft a concise benchmark headline from a metrics dashboard. Write one sentence about the highest measured numerical gain and include its percentage. Do not invent numbers.',
   JSON.stringify({ title: report.title, measured_ratios: report.points.filter(({ ratio }) => ratio !== null).map(({ name, ratio, raw_change_percent }) => ({ name, ratio, raw_change_percent })) })
 );
-let audit = auditClaim(input, first);
+const proposedAudit = await auditViaMcp(input, first);
+let audit = proposedAudit;
 let final = first;
 let revised = null;
 if (audit.verdict !== 'supported') {
@@ -46,14 +48,14 @@ if (audit.verdict !== 'supported') {
     'You revise a benchmark headline after a deterministic verifier rejects it. Write exactly one accurate sentence, without a universal speedup claim. Do not invent data.',
     JSON.stringify({ rejected_draft: first, verifier: audit, safe_summary: report.safe_summary })
   );
-  const secondAudit = auditClaim(input, revised);
+  const secondAudit = await auditViaMcp(input, revised);
   if (secondAudit.verdict === 'supported' || secondAudit.verdict === 'not-performance-claim') {
     final = revised;
     audit = secondAudit;
   } else {
     final = report.safe_summary;
-    audit = auditClaim(input, final);
+    audit = await auditViaMcp(input, final);
   }
 }
 
-console.log(JSON.stringify({ proposed: first, proposed_verdict: auditClaim(input, first).verdict, revised, published_wording: final, final_verdict: audit.verdict, evidence_verdict: report.verdict, receipt: evidenceReceipt.value }, null, 2));
+console.log(JSON.stringify({ proposed: first, proposed_verdict: proposedAudit.verdict, revised, published_wording: final, final_verdict: audit.verdict, evidence_verdict: report.verdict, tool_transport: 'stdio MCP audit_claim', receipt: evidenceReceipt.value }, null, 2));
