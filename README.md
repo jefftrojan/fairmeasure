@@ -40,6 +40,7 @@ The stdio MCP server exposes two tools:
 
 - `assess_benchmark`: classify each point and the full sweep.
 - `audit_claim`: compare an agent's proposed words with the evidence. Multi-point claims require point-by-point scoping.
+- `stress_benchmark`: omit each paired repeat in turn and show whether a validated gain survives. This is a sensitivity check, not a confidence interval.
 
 Both tools accept an experiment object. `audit_claim` also accepts a `claim` string. The CLI and web lab use the exact same `src/core.mjs` logic.
 

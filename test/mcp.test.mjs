@@ -27,7 +27,7 @@ test('MCP initializes, lists tools, and audits an experiment', async (t) => {
   const init = await call(1, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
   assert.equal(init.result.serverInfo.name, 'fairmeasure');
   const listed = await call(2, 'tools/list', {});
-  assert.deepEqual(listed.result.tools.map(({ name }) => name), ['assess_benchmark', 'audit_claim']);
+  assert.deepEqual(listed.result.tools.map(({ name }) => name), ['assess_benchmark', 'audit_claim', 'stress_benchmark']);
   const assessed = await call(3, 'tools/call', { name: 'assess_benchmark', arguments: { experiment: input } });
   assert.equal(assessed.result.structuredContent.report.verdict, 'rejected');
   assert.match(assessed.result.structuredContent.receipt.value, /^[0-9a-f]{64}$/);

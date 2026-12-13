@@ -152,6 +152,47 @@ export function auditClaim(input, claim) {
   return { verdict, reason, safe_wording: single?.allowed_claim || report.safe_summary, report };
 }
 
+export function stressBenchmark(input) {
+  const report = assessBenchmark(input);
+  const direction = report.metric.direction;
+  const defaultNoise = input.noise_percent ?? 0;
+  const points = report.points.map((point, index) => {
+    const source = input.points[index];
+    if (point.status !== 'faster') {
+      return { name: point.name, verdict: 'not-applicable', reason: 'Only validated gains can receive a repeat stability check.' };
+    }
+    const baseline = source.baseline_samples;
+    const candidate = source.candidate_samples;
+    if (!finitePositive(baseline) || !finitePositive(candidate) || baseline.length < 3 || baseline.length !== candidate.length) {
+      return { name: point.name, verdict: 'insufficient-repeats', reason: 'At least three paired repeats are needed to leave one out.' };
+    }
+    const trials = baseline.map((_, omittedIndex) => {
+      const alternate = {
+        ...source,
+        baseline_samples: baseline.filter((_, i) => i !== omittedIndex),
+        candidate_samples: candidate.filter((_, i) => i !== omittedIndex)
+      };
+      const assessed = assessPoint(alternate, direction, defaultNoise);
+      return { omitted_repeat: omittedIndex + 1, verdict: assessed.status, ratio: assessed.ratio };
+    });
+    const stable = trials.every((trial) => trial.verdict === 'faster');
+    return {
+      name: point.name,
+      verdict: stable ? 'stable' : 'fragile',
+      min_ratio: Math.min(...trials.map((trial) => trial.ratio)),
+      max_ratio: Math.max(...trials.map((trial) => trial.ratio)),
+      reversals: trials.filter((trial) => trial.verdict !== 'faster'),
+      trials
+    };
+  });
+  return {
+    schema: 'fairmeasure/stress-v1',
+    method: 'paired leave-one-out diagnostic',
+    caveat: 'This probes repeat sensitivity; it is not a confidence interval or independent verification.',
+    points
+  };
+}
+
 export async function receipt(input, report) {
   const canonical = JSON.stringify({ input, report });
   const bytes = new TextEncoder().encode(canonical);

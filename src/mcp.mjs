@@ -1,4 +1,4 @@
-import { assessBenchmark, auditClaim, receipt } from "./core.mjs";
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from "./core.mjs";
 
 const tools = [
   {
@@ -21,6 +21,16 @@ const tools = [
         experiment: { type: "object" },
         claim: { type: "string" }
       },
+      additionalProperties: false
+    }
+  },
+  {
+    name: "stress_benchmark",
+    description: "For each validated gain, omit each paired repeat in turn and report whether the gain still clears noise. A sensitivity diagnostic, not a confidence interval.",
+    inputSchema: {
+      type: "object",
+      required: ["experiment"],
+      properties: { experiment: { type: "object" } },
       additionalProperties: false
     }
   }
@@ -53,6 +63,8 @@ async function handle(message) {
         output = { report, receipt: await receipt(args.experiment, report) };
       } else if (params.name === "audit_claim") {
         output = auditClaim(args.experiment, args.claim);
+      } else if (params.name === "stress_benchmark") {
+        output = stressBenchmark(args.experiment);
       } else {
         error(id, -32601, "Unknown tool: " + String(params.name));
         return;

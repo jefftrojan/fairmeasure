@@ -1,4 +1,4 @@
-import { assessBenchmark, auditClaim, receipt } from '../src/core.mjs';
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs';
 
 const $ = (id) => document.getElementById(id);
 const evidence = $('evidence');
@@ -62,6 +62,19 @@ async function run() {
     }
     for (const missing of report.missing_points) points.append(element('p', 'pill bad', 'Missing: ' + missing));
     output.append(points);
+
+    const stability = section('Repeat stability / leave one out', 'stability');
+    for (const point of stressBenchmark(data).points) {
+      const line = element('p');
+      line.append(element('strong', '', point.name + ' · ' + point.verdict));
+      const detail = point.verdict === 'stable' || point.verdict === 'fragile'
+        ? `Ratio range ${point.min_ratio.toFixed(3)}–${point.max_ratio.toFixed(3)}× across ${point.trials.length} paired omissions. ${point.reversals.length} reversal(s).`
+        : point.reason;
+      line.append(element('span', '', detail));
+      stability.append(line);
+    }
+    stability.append(element('small', '', 'Sensitivity diagnostic only; not a confidence interval.'));
+    output.append(stability);
 
     const receiptBox = section('SHA-256 evidence receipt', 'receipt');
     receiptBox.append(element('code', '', hash.value));

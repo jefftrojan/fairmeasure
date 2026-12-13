@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { assessBenchmark, auditClaim, receipt } from "./core.mjs";
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from "./core.mjs";
 
 const file = process.argv[2];
 if (!file) {
@@ -9,7 +9,7 @@ if (!file) {
   try {
     const input = JSON.parse(await readFile(file, "utf8"));
     const report = assessBenchmark(input);
-    const output = { report, receipt: await receipt(input, report) };
+    const output = { report, stress: stressBenchmark(input), receipt: await receipt(input, report) };
     if (process.argv[3]) output.claim_audit = auditClaim(input, process.argv[3]);
     process.stdout.write(JSON.stringify(output, null, 2) + "\n");
   } catch (error) {

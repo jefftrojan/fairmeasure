@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { assessBenchmark, auditClaim, receipt } from '../src/core.mjs';
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs';
 
 const sample = async (name) => JSON.parse(await readFile(new URL(`../docs/sample-${name}.json`, import.meta.url), 'utf8'));
 
@@ -42,4 +42,19 @@ test('receipt is repeatable and changes when evidence changes', async () => {
   input.points[0].candidate_samples[0] += 1;
   const changed = await receipt(input, assessBenchmark(input));
   assert.notEqual(first.value, changed.value);
+});
+
+test('paired leave-one-out exposes a fragile near-noise gain', async () => {
+  const stable = stressBenchmark(await sample('pass'));
+  assert.equal(stable.points[0].verdict, 'stable');
+  assert.equal(stable.points[0].trials.length, 5);
+
+  const input = await sample('pass');
+  input.noise_percent = 4;
+  input.points[0].baseline_samples = [100, 100, 100, 100, 130];
+  input.points[0].candidate_samples = [102, 102, 105, 120, 120];
+  assert.equal(assessBenchmark(input).points[0].status, 'faster');
+  const stressed = stressBenchmark(input);
+  assert.equal(stressed.points[0].verdict, 'fragile');
+  assert.ok(stressed.points[0].reversals.length > 0);
 });
