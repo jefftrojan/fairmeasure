@@ -31,9 +31,9 @@ for slide in 1...6 {
     ("FAIRMEASURE / LIVE AGENT RUN" as NSString).draw(at: NSPoint(x: 320, y: 448), withAttributes: [.font: NSFont.monospacedSystemFont(ofSize: 14, weight: .bold), .foregroundColor: NSColor.lightGray])
     for i in 0..<count[slide-1] {
         let (line,color) = lines[i]
-        (line as NSString).draw(in: NSRect(x: 70, y: 395 - i*38, width: 824, height: 36), withAttributes: [.font: NSFont.monospacedSystemFont(ofSize: 17, weight: i == 3 || i == 7 ? .bold : .regular), .foregroundColor: color])
+        (line as NSString).draw(in: NSRect(x: 70, y: 395 - i*38 - (i >= 7 ? 24 : 0), width: 824, height: 36), withAttributes: [.font: NSFont.monospacedSystemFont(ofSize: 17, weight: i == 3 || i == 7 ? .bold : .regular), .foregroundColor: color])
     }
-    ("Recorded from the actual Mistral API + stdio MCP run · synthetic benchmark fixture" as NSString).draw(at: NSPoint(x: 50, y: 20), withAttributes: [.font: NSFont.systemFont(ofSize: 14), .foregroundColor: NSColor.lightGray])
+    ("Animated replay of captured Mistral API + stdio MCP output · synthetic benchmark fixture" as NSString).draw(at: NSPoint(x: 50, y: 20), withAttributes: [.font: NSFont.systemFont(ofSize: 14), .foregroundColor: NSColor.lightGray])
     image.unlockFocus()
     let rep = NSBitmapImageRep(data: image.tiffRepresentation!)!
     try rep.representation(using: .png, properties: [:])!.write(to: root.appendingPathComponent(String(format: "terminal-%02d.png", slide)))
