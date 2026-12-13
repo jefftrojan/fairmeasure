@@ -35,8 +35,8 @@ async function draft(system, user) {
 }
 
 const first = await draft(
-  'You draft concise benchmark headlines for a release note. Write exactly one sentence. Do not invent data.',
-  JSON.stringify({ title: report.title, points: report.points.map(({ name, ratio, status }) => ({ name, ratio, status })) })
+  'You draft a concise benchmark headline from a metrics dashboard. Write one sentence about the highest measured numerical gain and include its percentage. Do not invent numbers.',
+  JSON.stringify({ title: report.title, measured_ratios: report.points.filter(({ ratio }) => ratio !== null).map(({ name, ratio, raw_change_percent }) => ({ name, ratio, raw_change_percent })) })
 );
 let audit = auditClaim(input, first);
 let final = first;

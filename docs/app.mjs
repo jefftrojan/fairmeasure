@@ -127,3 +127,29 @@ async function stress(attack) {
 
 document.querySelectorAll('.attack').forEach((button) => button.addEventListener('click', () => stress(button.dataset.attack)));
 stress('clean').catch((error) => { $('arena-reason').textContent = String(error.message || error); });
+
+let replayId = 0;
+async function replayAgent() {
+  const runId = ++replayId;
+  const [trace, fixture] = await Promise.all([
+    fetch('./agent-trace.json').then((response) => response.json()),
+    fetch('./sample-rejected.json').then((response) => response.json())
+  ]);
+  const audit = auditClaim(fixture, trace.proposed);
+  const messages = [
+    trace.proposed,
+    `${audit.verdict.toUpperCase()}: ${audit.reason}`,
+    trace.revised,
+    `${trace.published_wording} · Evidence receipt ${trace.receipt.slice(0, 12)}`
+  ];
+  const targets = ['trace-proposed', 'trace-gate', 'trace-revised', 'trace-published'];
+  document.querySelectorAll('.trace-step').forEach((step) => step.classList.remove('active'));
+  targets.forEach((id) => { $(id).textContent = 'Waiting for step...'; });
+  for (let index = 0; index < targets.length; index++) {
+    if (runId !== replayId) return;
+    $(targets[index]).textContent = messages[index];
+    document.querySelector(`.trace-step[data-step="${index}"]`).classList.add('active');
+    if (index < targets.length - 1) await new Promise((resolve) => setTimeout(resolve, 700));
+  }
+}
+$('replay-agent').addEventListener('click', () => replayAgent().catch((error) => { $('trace-proposed').textContent = String(error.message || error); }));

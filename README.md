@@ -28,6 +28,8 @@ MISTRAL_API_KEY=... node src/agent.mjs docs/sample-rejected.json
 
 The API key stays in the process environment. The browser lab and MCP server do not send data to Mistral.
 
+The browser also replays a [recorded Mistral Small run](docs/agent-trace.json): a ratio-only draft claims a 27.5% 4K gain; the verifier sees a failed correctness check and rejects it; the agent revises to a safe statement. The replay is labeled recorded and makes no API call from the browser.
+
 For an automated release gate, run `node src/ci.mjs evidence.json claim.txt`. It exits nonzero on unsupported claims and emits a GitHub Actions error annotation. The repository includes a dispatchable [claim gate workflow](.github/workflows/claim-gate.yml).
 
 ## Agent integration

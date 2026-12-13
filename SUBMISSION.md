@@ -14,6 +14,8 @@
 
 **Architecture:** A shared pure-JS core powers an MCP server, CLI, and browser demo. No hosted backend or API key is required.
 
+**Agent loop:** An optional Mistral Small example drafts from the numbers, then the deterministic verifier checks the full evidence. The browser replays an actual recorded run in which a 27.5% claim is stopped by a failed correctness check and rewritten safely.
+
 **Repository:** https://github.com/jefftrojan/fairmeasure
 
 **Demo:** https://jefftrojan.github.io/fairmeasure/docs/

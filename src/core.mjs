@@ -126,7 +126,8 @@ export function auditClaim(input, claim) {
   const report = assessBenchmark(input);
   const text = String(claim || "").trim();
   if (!text) throw new Error("claim must be nonempty.");
-  const performance = /(?:\bfaster\b|\bspeedup\b|\bgain\b|\bimprov(?:e|ed|ement)\b|\d+(?:\.\d+)?\s*%|\d+(?:\.\d+)?\s*[×x])/i.test(text);
+  const withoutExplicitNegations = text.replace(/\b(?:no|not|cannot|can't|without)\s+(?:\w+\s+){0,2}(?:gain|speedup|improvement|faster)\b/gi, '');
+  const performance = /(?:\bfaster\b|\bspeedup\b|\bgain\b|\bimprov(?:e|ed|ement)\b|\d+(?:\.\d+)?\s*%|\d+(?:\.\d+)?\s*[×x])/i.test(withoutExplicitNegations);
   const single = report.points.length === 1 ? report.points[0] : null;
   let verdict = "needs-scope";
   let reason = "A claim about multiple points must name the point and scope; inspect each point verdict.";
