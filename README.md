@@ -12,7 +12,7 @@ Start with the six-card **claim stress test**. Break correctness, raise the nois
 
 The lab also includes one **real local run**. `examples/real-runner.mjs` executes a map/filter baseline and a fused loop on two million ordered integers, checks every output element and its SHA-256 digest, alternates run order across seven repeat pairs, and emits `docs/real-run.json`. Its timings and result apply only to the recorded machine. Reproduce them with `node examples/real-runner.mjs > your-run.json`.
 
-[30-second video walkthrough](media/FairMeasure-demo.mp4) · [six-slide pitch PDF](media/FairMeasure-pitch.pdf)
+[30-second agent and MCP demonstration](media/FairMeasure-live-demo.mp4) · [six-slide pitch PDF](media/FairMeasure-pitch.pdf)
 
 ```sh
 node src/cli.mjs docs/sample-pass.json "The candidate is 20% faster."

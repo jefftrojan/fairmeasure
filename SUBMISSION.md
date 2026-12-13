@@ -22,7 +22,7 @@
 
 **Demo:** https://jefftrojan.github.io/fairmeasure/docs/
 
-**Video:** https://github.com/jefftrojan/fairmeasure/blob/main/media/FairMeasure-demo.mp4
+**Video:** https://github.com/jefftrojan/fairmeasure/blob/main/media/FairMeasure-live-demo.mp4
 
 **Slides:** https://github.com/jefftrojan/fairmeasure/blob/main/media/FairMeasure-pitch.pdf
 

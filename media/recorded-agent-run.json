@@ -1,0 +1,10 @@
+{
+  "proposed": "The highest measured numerical gain is 27.5% for the 4K context.",
+  "proposed_verdict": "rejected",
+  "revised": "The 4K context result failed correctness checks, so no speedup can be claimed.",
+  "published_wording": "The 4K context result failed correctness checks, so no speedup can be claimed.",
+  "final_verdict": "not-performance-claim",
+  "evidence_verdict": "rejected",
+  "tool_transport": "stdio MCP audit_claim",
+  "receipt": "5832a3b8cc51b8540275ad5c9f43e48ac2eddf079142c0fe6aa13d6b500eb260"
+}
