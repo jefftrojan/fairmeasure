@@ -16,30 +16,30 @@ slides = [
         'A fit-only case is capacity, never speedup.',
         'A missing sweep point can erase the bad news.',
     ], '02 / RISK'),
-    ('THE TOOL', 'An evidence gate before publishing.', [
-        'Raw repeats + check flags + fit + noise margin',
-        'Median comparison and point-level verdicts',
-        'Safe wording and a SHA-256 comparison receipt',
-        'Available as MCP, CLI, and browser lab',
-    ], '03 / ARCHITECTURE'),
-    ('DEMO A', 'A gain that survives scrutiny.', [
-        'Five repeats per side: median 1,000 -> 1,200 items/s',
-        'Output checks pass; 20% clears the 3% noise margin',
-        'Claim: 20% faster -> SUPPORTED',
-        'Claim: 40% faster -> EXAGGERATED',
-    ], '04 / VERIFIED FIXTURE'),
-    ('DEMO B', 'A sweep that should be stopped.', [
-        '4K: raw 1.275x, but correctness check failed',
-        '8K: 0.95x, a slowdown outside noise',
-        '16K: only candidate fits; capacity result',
-        'Universal speedup claim -> REJECTED',
-    ], '05 / REJECTED FIXTURE'),
-    ('AGENT LOOP', 'Draft. Audit. Revise. Verify.', [
-        'Mistral Small drafts a benchmark headline.',
-        'FairMeasure rejects unsupported wording.',
-        'The agent revises; safe wording is the fallback.',
-        'Try the live lab and inspect the open-source MCP.',
-    ], '06 / TAKE IT FOR A SPIN'),
+    ('INTERACTIVE LAB', 'Can you fool the verifier?', [
+        'Start with a synthetic, correctness-checked 20% gain.',
+        'Break a check. Raise noise. Remove fit. Hide a point.',
+        'Or inflate the headline from 20% to 40%.',
+        'The verdict and raw evidence change instantly.',
+    ], '03 / FIVE LIVE ATTACKS'),
+    ('REAL RUN', 'Now use measured evidence.', [
+        'Reproducible local runner: map/filter vs fused loop.',
+        'Seven paired timings; ordered outputs checked.',
+        '10.7x local ratio; stable if any repeat is removed.',
+        'Machine-specific evidence, not a universal claim.',
+    ], '04 / REPRODUCIBLE PROOF'),
+    ('MCP AGENT LOOP', 'The agent changes its mind.', [
+        'Mistral Small drafts a 27.5% 4K claim.',
+        'MCP audit_claim finds a failed correctness check.',
+        'The agent rewrites: no speedup can be claimed.',
+        'The browser replays this real recorded API run.',
+    ], '05 / HUMAN + AGENT TRUST'),
+    ('SHIP IT', 'A safer agent stack.', [
+        'Three MCP tools: assess, audit, stress test.',
+        'CLI and GitHub Actions gate for release workflows.',
+        'Open source, zero dependencies, nine passing tests.',
+        'Try the live lab: jefftrojan.github.io/fairmeasure',
+    ], '06 / LIVE DEMO'),
 ]
 
 

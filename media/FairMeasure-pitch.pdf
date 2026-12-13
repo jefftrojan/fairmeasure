@@ -48,22 +48,22 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Length 852 >>
+<< /Length 876 >>
 stream
 0.027 0.086 0.075 rg 0 0 960 540 re f
 0.074 0.16 0.11 rg 42 470 210 34 re f
 0.3 0.53 0.34 RG 42 365 m 918 365 l S
-0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (THE TOOL) Tj ET
-0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (An evidence gate before publishing.) Tj ET
+0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (INTERACTIVE LAB) Tj ET
+0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (Can you fool the verifier?) Tj ET
 0.74 1 0.37 rg 51 317 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Raw repeats + check flags + fit + noise margin) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Start with a synthetic, correctness-checked 20% gain.) Tj ET
 0.74 1 0.37 rg 51 259 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (Median comparison and point-level verdicts) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (Break a check. Raise noise. Remove fit. Hide a point.) Tj ET
 0.74 1 0.37 rg 51 201 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (Safe wording and a SHA-256 comparison receipt) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (Or inflate the headline from 20% to 40%.) Tj ET
 0.74 1 0.37 rg 51 143 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (Available as MCP, CLI, and browser lab) Tj ET
-0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (03 / ARCHITECTURE) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (The verdict and raw evidence change instantly.) Tj ET
+0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (03 / FIVE LIVE ATTACKS) Tj ET
 BT /F1 13 Tf 840 32 Td (03 / 06) Tj ET
 endstream
 endobj
@@ -71,22 +71,22 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R >> >> /Contents 7 0 R >>
 endobj
 9 0 obj
-<< /Length 842 >>
+<< /Length 876 >>
 stream
 0.027 0.086 0.075 rg 0 0 960 540 re f
 0.074 0.16 0.11 rg 42 470 210 34 re f
 0.3 0.53 0.34 RG 42 365 m 918 365 l S
-0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (DEMO A) Tj ET
-0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (A gain that survives scrutiny.) Tj ET
+0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (REAL RUN) Tj ET
+0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (Now use measured evidence.) Tj ET
 0.74 1 0.37 rg 51 317 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Five repeats per side: median 1,000 -> 1,200 items/s) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Reproducible local runner: map/filter vs fused loop.) Tj ET
 0.74 1 0.37 rg 51 259 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (Output checks pass; 20% clears the 3% noise margin) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (Seven paired timings; ordered outputs checked.) Tj ET
 0.74 1 0.37 rg 51 201 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (Claim: 20% faster -> SUPPORTED) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (10.7x local ratio; stable if any repeat is removed.) Tj ET
 0.74 1 0.37 rg 51 143 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (Claim: 40% faster -> EXAGGERATED) Tj ET
-0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (04 / VERIFIED FIXTURE) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (Machine-specific evidence, not a universal claim.) Tj ET
+0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (04 / REPRODUCIBLE PROOF) Tj ET
 BT /F1 13 Tf 840 32 Td (04 / 06) Tj ET
 endstream
 endobj
@@ -94,22 +94,22 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R >> >> /Contents 9 0 R >>
 endobj
 11 0 obj
-<< /Length 834 >>
+<< /Length 866 >>
 stream
 0.027 0.086 0.075 rg 0 0 960 540 re f
 0.074 0.16 0.11 rg 42 470 210 34 re f
 0.3 0.53 0.34 RG 42 365 m 918 365 l S
-0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (DEMO B) Tj ET
-0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (A sweep that should be stopped.) Tj ET
+0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (MCP AGENT LOOP) Tj ET
+0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (The agent changes its mind.) Tj ET
 0.74 1 0.37 rg 51 317 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (4K: raw 1.275x, but correctness check failed) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Mistral Small drafts a 27.5% 4K claim.) Tj ET
 0.74 1 0.37 rg 51 259 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (8K: 0.95x, a slowdown outside noise) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (MCP audit_claim finds a failed correctness check.) Tj ET
 0.74 1 0.37 rg 51 201 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (16K: only candidate fits; capacity result) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (The agent rewrites: no speedup can be claimed.) Tj ET
 0.74 1 0.37 rg 51 143 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (Universal speedup claim -> REJECTED) Tj ET
-0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (05 / REJECTED FIXTURE) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (The browser replays this real recorded API run.) Tj ET
+0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (05 / HUMAN + AGENT TRUST) Tj ET
 BT /F1 13 Tf 840 32 Td (05 / 06) Tj ET
 endstream
 endobj
@@ -117,22 +117,22 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R >> >> /Contents 11 0 R >>
 endobj
 13 0 obj
-<< /Length 862 >>
+<< /Length 857 >>
 stream
 0.027 0.086 0.075 rg 0 0 960 540 re f
 0.074 0.16 0.11 rg 42 470 210 34 re f
 0.3 0.53 0.34 RG 42 365 m 918 365 l S
-0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (AGENT LOOP) Tj ET
-0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (Draft. Audit. Revise. Verify.) Tj ET
+0.74 1 0.37 rg BT /F1 14 Tf 53 480 Td (SHIP IT) Tj ET
+0.94 0.98 0.93 rg BT /F1 44 Tf 42 393 Td (A safer agent stack.) Tj ET
 0.74 1 0.37 rg 51 317 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Mistral Small drafts a benchmark headline.) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 312 Td (Three MCP tools: assess, audit, stress test.) Tj ET
 0.74 1 0.37 rg 51 259 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (FairMeasure rejects unsupported wording.) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 254 Td (CLI and GitHub Actions gate for release workflows.) Tj ET
 0.74 1 0.37 rg 51 201 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (The agent revises; safe wording is the fallback.) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 196 Td (Open source, zero dependencies, nine passing tests.) Tj ET
 0.74 1 0.37 rg 51 143 8 8 re f
-0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (Try the live lab and inspect the open-source MCP.) Tj ET
-0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (06 / TAKE IT FOR A SPIN) Tj ET
+0.85 0.92 0.86 rg BT /F1 21 Tf 78 138 Td (Try the live lab: jefftrojan.github.io/fairmeasure) Tj ET
+0.44 0.69 0.5 rg BT /F1 13 Tf 42 32 Td (06 / LIVE DEMO) Tj ET
 BT /F1 13 Tf 840 32 Td (06 / 06) Tj ET
 endstream
 endobj
@@ -152,16 +152,16 @@ xref
 0000000948 00000 n 
 0000001854 00000 n 
 0000001980 00000 n 
-0000002883 00000 n 
-0000003009 00000 n 
-0000003902 00000 n 
-0000004029 00000 n 
-0000004915 00000 n 
-0000005043 00000 n 
-0000005957 00000 n 
-0000006085 00000 n 
+0000002907 00000 n 
+0000003033 00000 n 
+0000003960 00000 n 
+0000004087 00000 n 
+0000005005 00000 n 
+0000005133 00000 n 
+0000006042 00000 n 
+0000006170 00000 n 
 trailer
 << /Size 16 /Root 15 0 R >>
 startxref
-6135
+6220
 %%EOF

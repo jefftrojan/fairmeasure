@@ -34,7 +34,7 @@ for slide in 1...6 {
     guard let image = NSImage(contentsOf: imageURL), let cgImage = image.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
         fatalError("Could not load \(imageURL.path)")
     }
-    for _ in 0..<(5 * Int(fps)) {
+    for slideFrame in 0..<(5 * Int(fps)) {
         while !input.isReadyForMoreMediaData { Thread.sleep(forTimeInterval: 0.01) }
         var buffer: CVPixelBuffer?
         let status = CVPixelBufferCreate(kCFAllocatorDefault, width, height, kCVPixelFormatType_32ARGB, nil, &buffer)
@@ -42,6 +42,8 @@ for slide in 1...6 {
         CVPixelBufferLockBaseAddress(pixelBuffer, [])
         let context = CGContext(data: CVPixelBufferGetBaseAddress(pixelBuffer), width: width, height: height, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(pixelBuffer), space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue)!
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
+        context.setFillColor(CGColor(red: 0.74, green: 1, blue: 0.37, alpha: 1))
+        context.fill(CGRect(x: 0, y: 0, width: width * (slideFrame + 1) / (5 * Int(fps)), height: 6))
         CVPixelBufferUnlockBaseAddress(pixelBuffer, [])
         guard adaptor.append(pixelBuffer, withPresentationTime: CMTime(value: frameNumber, timescale: fps)) else {
             fatalError("Append failed: \(String(describing: writer.error))")
