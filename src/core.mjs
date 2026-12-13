@@ -56,7 +56,7 @@ function assessPoint(point, direction, defaultNoise) {
   } else if (checks.length === 0) {
     status = "unverified";
     explanation = "No correctness checks were supplied. A performance claim needs verified output.";
-  } else if (Math.abs(percent(ratio)) <= noise) {
+  } else if (Math.abs((ratio - 1) * 100) <= noise) {
     status = "within-noise";
     explanation = "The difference is inside the declared noise margin.";
   } else if (ratio > 1) {
@@ -94,14 +94,19 @@ export function assessBenchmark(input) {
   const direction = metric.direction;
   if (direction !== "higher" && direction !== "lower") throw new Error("metric.direction must be higher or lower.");
   if (!Array.isArray(input.points) || input.points.length === 0) throw new Error("points must be a nonempty array.");
+  if (input.noise_percent === undefined && input.points.some((point) => point?.noise_percent === undefined)) {
+    throw new Error('A declared noise_percent is required for every point or the experiment.');
+  }
   const points = input.points.map((point) => assessPoint(point, direction, input.noise_percent ?? 0));
   const expected = Array.isArray(input.expected_points) ? input.expected_points.map(String) : [];
   const actual = new Set(points.map((point) => point.name));
   const missing = expected.filter((name) => !actual.has(name));
-  const invalid = missing.length > 0 || points.some((point) => ["invalid-input", "check-failed", "unverified"].includes(point.status));
+  const duplicateNames = points.map((point) => point.name).filter((name, index, names) => names.indexOf(name) !== index);
+  const invalid = missing.length > 0 || duplicateNames.length > 0 || points.some((point) => ["invalid-input", "check-failed", "unverified"].includes(point.status));
   const verdict = invalid ? "rejected" : points.every((point) => point.status === "faster") ? "supported" : "mixed";
   const reasons = [];
   if (missing.length) reasons.push("Missing expected points: " + missing.join(", "));
+  if (duplicateNames.length) reasons.push('Duplicate point names: ' + [...new Set(duplicateNames)].join(', '));
   for (const point of points) {
     if (["invalid-input", "check-failed", "unverified"].includes(point.status)) reasons.push(point.name + ": " + point.explanation);
   }
@@ -127,7 +132,7 @@ export function auditClaim(input, claim) {
   const text = String(claim || "").trim();
   if (!text) throw new Error("claim must be nonempty.");
   const withoutExplicitNegations = text.replace(/\b(?:no|not|cannot|can't|without)\s+(?:\w+\s+){0,2}(?:gain|speedup|improvement|faster)\b/gi, '');
-  const performance = /(?:\bfaster\b|\bspeedup\b|\bgain\b|\bimprov(?:e|ed|ement)\b|\d+(?:\.\d+)?\s*%|\d+(?:\.\d+)?\s*[×x])/i.test(withoutExplicitNegations);
+  const performance = /(?:\bfaster\b|\bspeedup\b|\bgain\b|\bimprov(?:e|ed|ement)\b|\d+(?:\.\d+)?\s*(?:%|percent|[×x]|times|fold)|\b(?:twice|double|triple)\b)/i.test(withoutExplicitNegations);
   const single = report.points.length === 1 ? report.points[0] : null;
   let verdict = "needs-scope";
   let reason = "A claim about multiple points must name the point and scope; inspect each point verdict.";
@@ -143,8 +148,10 @@ export function auditClaim(input, claim) {
     verdict = "rejected";
     reason = single.explanation;
   } else {
-    const percentages = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map((match) => Number(match[1]));
-    const ratios = [...text.matchAll(/(\d+(?:\.\d+)?)\s*[×x]/g)].map((match) => Number(match[1]));
+    const percentages = [...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:%|percent\b)/gi)].map((match) => Number(match[1]));
+    const ratios = [...text.matchAll(/(\d+(?:\.\d+)?)\s*(?:[×x]|times\b|fold\b)/gi)].map((match) => Number(match[1]));
+    if (/\b(?:twice|double)\b/i.test(text)) ratios.push(2);
+    if (/\btriple\b/i.test(text)) ratios.push(3);
     const tooHigh = percentages.some((value) => value > single.raw_change_percent + 0.6) ||
       ratios.some((value) => value > single.ratio + 0.006);
     verdict = tooHigh ? "exaggerated" : "supported";

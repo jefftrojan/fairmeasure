@@ -12,6 +12,8 @@ test('verified repeats support a scoped gain', async () => {
   assert.equal(report.points[0].ratio, 1.2);
   assert.equal(auditClaim(input, 'The candidate is 20% faster.').verdict, 'supported');
   assert.equal(auditClaim(input, 'The candidate is 40% faster.').verdict, 'exaggerated');
+  assert.equal(auditClaim(input, 'The candidate is 40 percent faster.').verdict, 'exaggerated');
+  assert.equal(auditClaim(input, 'The candidate is twice as fast.').verdict, 'exaggerated');
 });
 
 test('correctness failure blocks tempting raw speedup and fit stays capacity only', async () => {
@@ -33,6 +35,15 @@ test('missing points and absent checks cannot support a gain', async () => {
   input.expected_points.pop();
   input.points[0].checks = [];
   assert.equal(assessBenchmark(input).points[0].status, 'unverified');
+});
+
+test('noise and sweep identity must be explicit', async () => {
+  const input = await sample('pass');
+  delete input.noise_percent;
+  assert.throws(() => assessBenchmark(input), /noise_percent/);
+  input.noise_percent = 3;
+  input.points.push({ ...input.points[0] });
+  assert.equal(assessBenchmark(input).verdict, 'rejected');
 });
 
 test('receipt is repeatable and changes when evidence changes', async () => {

@@ -1,4 +1,4 @@
-import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs';
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs?v=agentloop2';
 
 const $ = (id) => document.getElementById(id);
 const evidence = $('evidence');
