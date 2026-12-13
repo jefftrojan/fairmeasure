@@ -1,4 +1,4 @@
-import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs?v=agentloop2';
+import { assessBenchmark, auditClaim, receipt, stressBenchmark } from '../src/core.mjs?v=realrun1';
 
 const $ = (id) => document.getElementById(id);
 const evidence = $('evidence');
@@ -20,13 +20,14 @@ function section(title, className) {
 }
 
 async function loadFixture(name) {
-  const response = await fetch('./sample-' + name + '.json');
+  const response = await fetch(name === 'real' ? './real-run.json' : './sample-' + name + '.json');
   if (!response.ok) throw new Error('Could not load fixture.');
   const data = await response.json();
   evidence.value = JSON.stringify(data, null, 2);
-  claim.value = name === 'pass' ? 'The candidate is 20% faster.' : 'The candidate is 27% faster across the sweep.';
+  claim.value = name === 'pass' ? 'The candidate is 20% faster.' : name === 'real' ? 'In this local run, the fused loop was 10.7× faster.' : 'The candidate is 27% faster across the sweep.';
   $('pass-button').classList.toggle('active', name === 'pass');
   $('reject-button').classList.toggle('active', name === 'rejected');
+  $('real-button').classList.toggle('active', name === 'real');
   await run();
 }
 
@@ -44,6 +45,12 @@ async function run() {
     banner.append(element('h3', '', report.verdict === 'supported' ? 'Claim supported.' : report.verdict === 'rejected' ? 'Claim rejected.' : 'Mixed evidence.'));
     banner.append(element('p', '', report.safe_summary));
     output.append(banner);
+
+    if (data.environment) {
+      const environment = section('Measured locally / machine specific', 'environment');
+      environment.append(element('p', '', `${data.environment.cpu} · ${data.environment.platform}/${data.environment.arch} · ${data.environment.node}`));
+      output.append(environment);
+    }
 
     const claimBox = section('Agent wording check', 'claim-audit');
     claimBox.append(element('span', 'pill ' + (audit.verdict === 'supported' ? '' : 'bad'), audit.verdict));
@@ -90,6 +97,7 @@ async function run() {
 
 $('pass-button').addEventListener('click', () => loadFixture('pass'));
 $('reject-button').addEventListener('click', () => loadFixture('rejected'));
+$('real-button').addEventListener('click', () => loadFixture('real'));
 $('run').addEventListener('click', run);
 $('file').addEventListener('change', async (event) => {
   const file = event.target.files?.[0];
@@ -97,6 +105,7 @@ $('file').addEventListener('change', async (event) => {
   evidence.value = await file.text();
   $('pass-button').classList.remove('active');
   $('reject-button').classList.remove('active');
+  $('real-button').classList.remove('active');
   await run();
 });
 
@@ -117,6 +126,7 @@ async function stress(attack) {
   document.querySelectorAll('.attack').forEach((button) => button.classList.toggle('active', button.dataset.attack === attack));
   $('pass-button').classList.remove('active');
   $('reject-button').classList.remove('active');
+  $('real-button').classList.remove('active');
   await run();
   const audit = auditClaim(data, proposed);
   const result = document.querySelector('.arena-result');

@@ -10,6 +10,8 @@ Live browser lab: [jefftrojan.github.io/fairmeasure/docs/](https://jefftrojan.gi
 
 Start with the six-card **claim stress test**. Break correctness, raise the noise floor, remove baseline fit, hide a sweep point, or inflate the headline. Each button edits the underlying experiment and reruns the same verifier used by MCP and CI.
 
+The lab also includes one **real local run**. `examples/real-runner.mjs` executes a map/filter baseline and a fused loop on two million ordered integers, checks every output element and its SHA-256 digest, alternates run order across seven repeat pairs, and emits `docs/real-run.json`. Its timings and result apply only to the recorded machine. Reproduce them with `node examples/real-runner.mjs > your-run.json`.
+
 [30-second video walkthrough](media/FairMeasure-demo.mp4) · [six-slide pitch PDF](media/FairMeasure-pitch.pdf)
 
 ```sh
@@ -85,6 +87,6 @@ An agent can call the MCP tool immediately before publishing a report, PR descri
 
 ## Scope and limitations
 
-The two included fixtures are **synthetic UI test data**, not hardware results. FairMeasure trusts the supplied check flags and noise margin; it does not run a benchmark, independently validate output digests, estimate confidence intervals, or certify a submission. The claim parser catches common speedup wording but is intentionally conservative for multi-point claims; a human should review final publication.
+The pass and rejected fixtures are **synthetic UI test data**. The third fixture is a real, machine-specific local run whose source is included. FairMeasure's core trusts the supplied check flags and noise margin; the separate runner computes those checks for its own task. It does not certify external submissions or estimate confidence intervals. The claim parser catches common speedup wording but is intentionally conservative for multi-point claims; a human should review final publication.
 
 Built during the Agent Stack 48 hackathon for the **Tools & Toolkits for AI Agents** track. It uses standard JavaScript and Web Crypto; no third-party or team code was copied. The optional agent calls the [Mistral Chat API](https://docs.mistral.ai/api/endpoint/chat).

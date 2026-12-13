@@ -1,0 +1,54 @@
+{
+  "title": "Local map-filter fusion run (real timings; machine-specific)",
+  "metric": {
+    "name": "elapsed time",
+    "unit": "ms",
+    "direction": "lower"
+  },
+  "noise_percent": 19.72,
+  "expected_points": [
+    "2 million ordered integers"
+  ],
+  "environment": {
+    "platform": "darwin",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz",
+    "node": "v20.19.5"
+  },
+  "points": [
+    {
+      "name": "2 million ordered integers",
+      "baseline_fits": true,
+      "candidate_fits": true,
+      "baseline_samples": [
+        184.301,
+        189.855,
+        142.573,
+        174.209,
+        170.09,
+        170.023,
+        159.629
+      ],
+      "candidate_samples": [
+        17.516,
+        16.434,
+        13.745,
+        12.412,
+        15.846,
+        15.906,
+        15.321
+      ],
+      "checks": [
+        {
+          "name": "ordered_output",
+          "pass": true
+        },
+        {
+          "name": "sha256_output_digest",
+          "pass": true
+        }
+      ],
+      "output_digest": "152b63169b90264d91db80b9d8c8cba0b3d1992c04b2b6378009e0067ee1a2b0"
+    }
+  ]
+}

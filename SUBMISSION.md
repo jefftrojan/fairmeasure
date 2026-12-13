@@ -16,6 +16,8 @@
 
 **Agent loop:** An optional Mistral Small example drafts from the numbers, then the deterministic verifier checks the full evidence. The browser replays an actual recorded run in which a 27.5% claim is stopped by a failed correctness check and rewritten safely.
 
+**Real run:** The repository includes a reproducible Node runner that compares map/filter with a fused loop, checks all output elements and a SHA-256 digest, and records seven paired timings with alternating order. Its local result appears in the browser alongside clearly labeled synthetic edge cases.
+
 **Repository:** https://github.com/jefftrojan/fairmeasure
 
 **Demo:** https://jefftrojan.github.io/fairmeasure/docs/
