@@ -16,6 +16,14 @@ npm test
 
 No dependencies, accounts, API keys, or model calls. Requires Node 20+.
 
+An optional live agent example uses Mistral Small to draft a headline, checks it with the same deterministic core, asks for a revision if needed, and falls back to safe wording when the claim still fails:
+
+```sh
+MISTRAL_API_KEY=... node src/agent.mjs docs/sample-rejected.json
+```
+
+The API key stays in the process environment. The browser lab and MCP server do not send data to Mistral.
+
 ## Agent integration
 
 ```sh
@@ -70,4 +78,4 @@ An agent can call the MCP tool immediately before publishing a report, PR descri
 
 The two included fixtures are **synthetic UI test data**, not hardware results. FairMeasure trusts the supplied check flags and noise margin; it does not run a benchmark, independently validate output digests, estimate confidence intervals, or certify a submission. The claim parser catches common speedup wording but is intentionally conservative for multi-point claims; a human should review final publication.
 
-Built during the Agent Stack 48 hackathon for the **Tools & Toolkits for AI Agents** track. It uses standard JavaScript and Web Crypto; no third-party or team code was copied.
+Built during the Agent Stack 48 hackathon for the **Tools & Toolkits for AI Agents** track. It uses standard JavaScript and Web Crypto; no third-party or team code was copied. The optional agent calls the [Mistral Chat API](https://docs.mistral.ai/api/endpoint/chat).

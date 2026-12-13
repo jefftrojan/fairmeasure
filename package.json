@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test",
     "demo": "node src/cli.mjs docs/sample-rejected.json",
+    "agent": "node src/agent.mjs docs/sample-rejected.json",
     "mcp": "node src/mcp.mjs"
   },
   "engines": {"node": ">=20"}

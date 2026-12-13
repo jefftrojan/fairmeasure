@@ -10,7 +10,7 @@
 
 **Solution:** FairMeasure is a deterministic claim gate. The agent sends its evidence and proposed claim to `audit_claim` before publishing. The companion `assess_benchmark` tool returns point-level and sweep-level judgments. A browser lab lets judges try a valid and invalid synthetic fixture and edit the raw JSON themselves.
 
-**Technologies:** JavaScript ES modules, Node.js, Model Context Protocol over stdio, Web Crypto SHA-256, static HTML/CSS.
+**Technologies:** JavaScript ES modules, Node.js, Model Context Protocol over stdio, Web Crypto SHA-256, static HTML/CSS, optional Mistral Small agent example.
 
 **Architecture:** A shared pure-JS core powers an MCP server, CLI, and browser demo. No hosted backend or API key is required.
 
